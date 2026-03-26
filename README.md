@@ -1,6 +1,6 @@
-# Captchacat for WordPress
+# Byebot for WordPress
 
-WordPress plugin for Captchacat bot detection. Protects login, registration, and comment forms.
+WordPress plugin for Byebot bot detection. Protects login, registration, and comment forms.
 
 ## Installation
 
@@ -8,15 +8,15 @@ WordPress plugin for Captchacat bot detection. Protects login, registration, and
 
 1. Download this repository as a ZIP file (Code → Download ZIP)
 2. Extract the ZIP file
-3. Rename the extracted folder to `captchacat`
-4. Upload the `captchacat` folder to your WordPress `wp-content/plugins/` directory
+3. Rename the extracted folder to `byebot`
+4. Upload the `byebot` folder to your WordPress `wp-content/plugins/` directory
 5. Activate the plugin in **Plugins → Installed Plugins**
 
 ### Option 2: Git Clone
 
 ```bash
 cd /path/to/wordpress/wp-content/plugins
-git clone https://github.com/Captchacat-Integrations/WordPress.git captchacat
+git clone https://github.com/ByeBot-Integrations/Wordpress.git byebot
 ```
 
 Then activate the plugin in **Plugins → Installed Plugins**.
@@ -30,18 +30,18 @@ Then activate the plugin in **Plugins → Installed Plugins**.
 
 ## Configuration
 
-After activation, go to **Settings → Captchacat** and enter your credentials:
+After activation, go to **Settings → Byebot** and enter your credentials:
 
 | Setting  | Description                                                                 |
 | -------- | --------------------------------------------------------------------------- |
-| API Key  | Server-side key for token validation (from your Captchacat dashboard)       |
-| Site Key | Client-side key displayed in the widget (from your Captchacat dashboard)    |
+| API Key  | Server-side key for token validation (from your Byebot dashboard)       |
+| Site Key | Client-side key displayed in the widget (from your Byebot dashboard)    |
 
 ## Usage
 
 ### Built-in Protection
 
-Enable protection for WordPress forms using the checkboxes in **Settings → Captchacat**:
+Enable protection for WordPress forms using the checkboxes in **Settings → Byebot**:
 
 - **Login Form** - Adds CAPTCHA to `/wp-login.php`
 - **Registration Form** - Adds CAPTCHA to the user registration form
@@ -54,20 +54,20 @@ For custom forms, you can add the CAPTCHA widget manually.
 **Shortcode (for posts, pages, or page builders):**
 
 ```
-[captchacat]
+[byebot]
 ```
 
 **PHP (for theme templates):**
 
 ```php
-<?php captchacat_render(); ?>
+<?php byebot_render(); ?>
 ```
 
 **Server-side validation:**
 
 ```php
-$token = $_POST['captchacat-token'] ?? '';
-$result = Captchacat_Validator::validate($token);
+$token = $_POST['byebot-token'] ?? '';
+$result = Byebot_Validator::validate($token);
 
 if ($result['valid']) {
     // CAPTCHA passed - process the form
@@ -79,26 +79,26 @@ if ($result['valid']) {
 
 ## How It Works
 
-1. The plugin loads the Captchacat widget script from `https://challenge.captchacat.com/widget.js`
+1. The plugin loads the Byebot widget script from `https://challenge.byebot.de/ray/widget.js`
 2. When a user interacts with the form, the widget generates a token
-3. The token is submitted with the form in a hidden field named `captchacat-token`
-4. On form submission, the plugin validates the token against the Captchacat API
+3. The token is submitted with the form in a hidden field named `byebot-token`
+4. On form submission, the plugin validates the token against the Byebot API
 5. If validation passes, the form is processed normally; otherwise, an error is shown
 
 ## File Structure
 
 ```
-captchacat/
-├── captchacat.php              # Main plugin file
+byebot/
+├── byebot.php              # Main plugin file
 ├── includes/
-│   ├── class-captchacat.php           # Main plugin class
-│   └── class-captchacat-validator.php # Token validation class
+│   ├── class-byebot.php           # Main plugin class
+│   └── class-byebot-validator.php # Token validation class
 ├── admin/
-│   ├── class-captchacat-admin.php     # Admin settings
+│   ├── class-byebot-admin.php     # Admin settings
 │   └── views/
 │       └── settings-page.php          # Settings page template
 ├── public/
-│   └── class-captchacat-public.php    # Frontend/shortcode handling
+│   └── class-byebot-public.php    # Frontend/shortcode handling
 └── README.md
 ```
 
@@ -109,7 +109,7 @@ captchacat/
 
 ## Testing
 
-1. Go to **Settings → Captchacat** and enter your API Key and Site Key
+1. Go to **Settings → Byebot** and enter your API Key and Site Key
 2. Enable "Login Form" protection
 3. Log out of WordPress
 4. Visit `/wp-login.php`

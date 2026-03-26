@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class Captchacat {
+class Byebot {
 
     /**
      * Run the plugin.
@@ -15,12 +15,12 @@ class Captchacat {
     public function run() {
         // Initialize admin
         if (is_admin()) {
-            $admin = new Captchacat_Admin();
+            $admin = new Byebot_Admin();
             $admin->init();
         }
 
         // Initialize public/frontend
-        $public = new Captchacat_Public();
+        $public = new Byebot_Public();
         $public->init();
     }
 }

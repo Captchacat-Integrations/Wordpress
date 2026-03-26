@@ -7,10 +7,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class Captchacat_Validator {
+class Byebot_Validator {
 
     /**
-     * Validate a Captchacat token.
+     * Validate a Byebot token.
      *
      * @param string $token The token to validate.
      * @return array Result with 'valid' boolean and optional 'message'.
@@ -23,10 +23,10 @@ class Captchacat_Validator {
             );
         }
 
-        $api_key = get_option('captchacat_api_key', '');
+        $api_key = get_option('byebot_api_key', '');
 
         $response = wp_remote_post(
-            'https://challenge.captchacat.com/validate_token',
+            'https://challenge.byebot.de/validate_token',
             array(
                 'headers' => array(
                     'Content-Type' => 'application/json',
